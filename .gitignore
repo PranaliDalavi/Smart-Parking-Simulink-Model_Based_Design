@@ -1,0 +1,6 @@
+codegen/
+slprj/
+*.slxc
+*.asv
+*.autosave
+*.mexw64

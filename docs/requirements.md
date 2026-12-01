@@ -18,7 +18,8 @@ REQ-08  WARNING/DANGER/CRITICAL: only that zone's LED is active.
 REQ-09  Any undefined state shall turn all 4 LEDs on (fail-safe).
         Verified by: Not reachable in simulation (ParkState enum blocks invalid values).
         Coverage justified: tests/LedMapper_cov_filter.cvf
-        Planned: inspect default: case in generated C (Phase 5)
+        Verified by code inspection: codegen/SmartParkingCtrl_ert_rtw/SmartParkingCtrl.c,
+        LedMapper switch default: sets all 4 LEDs on (generated 2026-12-01).
 REQ-10  On entering a blinking zone, its LED shall turn on immediately.
         (Deliberate change from the C version, where the first phase was off.)
         Verified by: TS_LedDriver / TC_Blink_REQ06_10 (zone change during ON at 1.5 s

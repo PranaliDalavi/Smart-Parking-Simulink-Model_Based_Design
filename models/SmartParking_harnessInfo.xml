@@ -112,7 +112,7 @@
     <P Name="CustomSourcePath"/>
     <P Name="CustomSinkPath"/>
     <P Name="BlockSIDs">4|12|0|0|0|0|0</P>
-    <P Name="OpenGraphs">||LedDriver_Harness</P>
+    <P Name="OpenGraphs">||||LedDriver_Harness</P>
     <P Name="ExistingBuildFolder"/>
     <P Name="FunctionInterfaceName"/>
     <P Name="SysArchSUTModel"/>

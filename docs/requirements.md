@@ -1,24 +1,25 @@
 REQ-01  Startup: park_state shall be SAFE.
-Verified by: TS_ParkController / TC_Debounce_REQ01_04_05
+        Verified by: TS_ParkController / TC_Debounce_REQ01_04_05
 REQ-02  Zones: dist <10 cm CRITICAL, <20 DANGER, <30 WARNING, else SAFE.
-Verified by: TS_ZoneClassifier / TC_Boundaries_REQ02_03
+        Verified by: TS_ZoneClassifier / TC_Boundaries_REQ02_03
 REQ-03  dist_cm = 0 shall be treated as SENSOR_ERROR.
-Verified by: TS_ZoneClassifier / TC_Boundaries_REQ02_03
+        Verified by: TS_ZoneClassifier / TC_Boundaries_REQ02_03
 REQ-04  A new zone shall be accepted only after 3 consecutive samples.
-Verified by: TS_ParkController / TC_Debounce_REQ01_04_05
+        Verified by: TS_ParkController / TC_Debounce_REQ01_04_05
 REQ-05  A glitch of 1 or 2 samples shall NOT change park_state.
-Verified by: TS_ParkController / TC_Debounce_REQ01_04_05
+        Verified by: TS_ParkController / TC_Debounce_REQ01_04_05
 REQ-06  Blink half-period: WARNING 400, DANGER 200, CRITICAL 100 ms
         (rounded up to the 60 ms task rate: 420 / 240 / 120 ms).
-Verified by: NOT YET (LedDriver tests planned)
+        Verified by: TS_LedDriver / TC_Blink_REQ06_10 (steps WARN, DANGER, CRIT)
 REQ-07  SAFE: green steady on. SENSOR_ERROR: all 4 LEDs steady on.
-Verified by: TS_LedMapper / TC_Outputs_REQ07_08 (steps SAFE_On/Off, ERR_On/Off)
+        Verified by: TS_LedMapper / TC_Outputs_REQ07_08 (steps SAFE_On/Off, ERR_On/Off)
 REQ-08  WARNING/DANGER/CRITICAL: only that zone's LED is active.
-Verified by: TS_LedMapper / TC_Outputs_REQ07_08 (steps WARN/DANGER/CRIT On/Off)
+        Verified by: TS_LedMapper / TC_Outputs_REQ07_08 (steps WARN/DANGER/CRIT On/Off)
 REQ-09  Any undefined state shall turn all 4 LEDs on (fail-safe).
-Verified by: Not reachable in simulation (ParkState enum blocks invalid values).
-           Coverage justified: tests/LedMapper_cov_filter.cvf
-           Planned: inspect default: case in generated C (Phase 5)
+        Verified by: Not reachable in simulation (ParkState enum blocks invalid values).
+        Coverage justified: tests/LedMapper_cov_filter.cvf
+        Planned: inspect default: case in generated C (Phase 5)
 REQ-10  On entering a blinking zone, its LED shall turn on immediately.
         (Deliberate change from the C version, where the first phase was off.)
-Verified by: NOT YET (LedDriver tests planned)
+        Verified by: TS_LedDriver / TC_Blink_REQ06_10 (zone change during ON at 1.5 s
+        and during OFF at 2.34 s)

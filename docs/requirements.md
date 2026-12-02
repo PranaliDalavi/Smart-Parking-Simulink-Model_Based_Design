@@ -24,3 +24,5 @@ REQ-10  On entering a blinking zone, its LED shall turn on immediately.
         (Deliberate change from the C version, where the first phase was off.)
         Verified by: TS_LedDriver / TC_Blink_REQ06_10 (zone change during ON at 1.5 s
         and during OFF at 2.34 s)
+Back-to-back (model vs generated C, SIL): TS_SIL / TC_Equiv_Normal_vs_SIL,
+4 LED outputs identical (tol 0), generated code execution coverage 100% (2026-12-02).

@@ -26,3 +26,6 @@ REQ-10  On entering a blinking zone, its LED shall turn on immediately.
         and during OFF at 2.34 s)
 Back-to-back (model vs generated C, SIL): TS_SIL / TC_Equiv_Normal_vs_SIL,
 4 LED outputs identical (tol 0), generated code execution coverage 100% (2026-12-02).
+On-target check (STM32F407G-DISC1, SmartParking_STM32.slx, constant dist_cm), 2026-12-03:
+dist 50 SAFE green steady; 25 WARNING orange blink; 15 DANGER red blink; 5 CRITICAL blue blink; 
+0 SENSOR_ERROR all on. All as expected (REQ-02, 03, 06, 07, 08).

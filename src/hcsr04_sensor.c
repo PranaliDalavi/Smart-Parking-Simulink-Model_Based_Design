@@ -14,6 +14,7 @@
 #define ECHO_US_PER_CM           (58U)     /* round trip at ~343 m/s    */
 #define ECHO_MIN_US              (100U)    /* shorter than 2 cm: glitch */
 #define ECHO_MAX_US              (40000U)  /* longer than any real pulse (~38 ms): glitch */
+#define ECHO_FAR_CM              (500U)    /* no echo (pulse too long): report "far" -> SAFE */
 
 static TIM_HandleTypeDef *hcsr04_tim;
 static uint32_t ic_rise;
@@ -67,10 +68,13 @@ uint32_t hcsr04_measure_cm(void) {
 		}
 		__set_PRIMASK(primask);
 
-		if (have_new && (width >= ECHO_MIN_US) && (width <= ECHO_MAX_US)) {
-			dist = width / ECHO_US_PER_CM;
+				if (have_new && (width >= ECHO_MIN_US)) {
+			if (width <= ECHO_MAX_US) {
+				dist = width / ECHO_US_PER_CM;   /* real object: 2..~690 cm */
+			} else {
+				dist = ECHO_FAR_CM;              /* pulse too long = nothing in range */
+			}
 		}
-
 		send_trigger();
 	}
 	return dist;

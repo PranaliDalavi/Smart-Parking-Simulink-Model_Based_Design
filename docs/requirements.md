@@ -32,6 +32,17 @@ REQ-10  On entering a blinking zone, its LED shall turn on immediately.
 REQ-11  If the ECHO line is disconnected, the system shall stay in SENSOR_ERROR
         (no false SAFE). Added 2026-12-04 after fault-injection finding.
         Verified by: On target T-HW-05 (PA2 pull-down), hold 10 s.
+REQ-12  The controller shall be supervised by the independent watchdog (IWDG):
+        if the 60 ms step does not complete for ~200 ms (nominal; 136-376 ms over
+        LSI tolerance), the MCU shall reset. Refresh only at the end of the step,
+        after the LED outputs are written. Added 2026-12-05.
+        Verified by: execution order check (WdgRefresh last in SmartParking_STM32);
+        On target T-HW-06, T-HW-07, 2026-12-05
+REQ-13  No echo (no object in range, echo pulse > 40 ms) shall be reported as "far"
+        (500 cm -> SAFE), not as 0. Only a missing pulse or a pulse < 100 us is 0.
+        Added 2026-12-05 after field finding (all-on flashes with no object; bug
+        inherited from the hand-written C driver, clone sensor pulse > 40 ms).
+        Verified by: On target T-HW-08, T-HW-09, 2026-12-05
 
 Back-to-back (model vs generated C, SIL): TS_SIL / TC_Equiv_Normal_vs_SIL,
 4 LED outputs identical (tol 0), generated code execution coverage 100% (2026-12-02).
@@ -52,6 +63,10 @@ sensor driver src/hcsr04_sensor.c via C Caller. Manual test with a hand as the o
 | T-HW-03 | about 15 cm | red blinking (DANGER) | PASS |
 | T-HW-04 | about 5 cm | blue blinking fast (CRITICAL) | PASS |
 | T-HW-05 | ECHO wire removed, hold 10 s | all 4 on (SENSOR_ERROR) held | PASS after fix |
+| T-HW-06 | normal run, 30 s | LEDs steady, no watchdog resets | PASS 2026-12-05 |
+| T-HW-07 | refresh disabled in park_wdg.c (fault injection) | reset loop (green blinking, no reaction) | PASS 2026-12-05 |
+| T-HW-08 | nothing in front, 30 s | green steady, no all-on flashes | PASS after fix 2026-12-05 |
+| T-HW-09 | ECHO wire removed after REQ-13 fix | all 4 on (REQ-11 still met) | PASS 2026-12-05 |
 
 Finding T-HW-05: first run returned to SAFE after < 1 s (fail-unsafe). Cause: PA2 floating,
 noise accepted as a valid echo. Fix: PA2 pull-down in SmartParking_STM32.ioc. Retest PASS.

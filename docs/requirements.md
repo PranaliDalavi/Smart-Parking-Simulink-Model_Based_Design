@@ -56,3 +56,7 @@ sensor driver src/hcsr04_sensor.c via C Caller. Manual test with a hand as the o
 Finding T-HW-05: first run returned to SAFE after < 1 s (fail-unsafe). Cause: PA2 floating,
 noise accepted as a valid echo. Fix: PA2 pull-down in SmartParking_STM32.ioc. Retest PASS.
 Limitation: manual, approximate distances; VCC/GND loss not yet tested.
+
+2026-12-04: Code Generation Advisor (objectives MISRA C:2023, Safety precaution) 22/22 on
+SmartParking and SmartParking_STM32. Regression: all suites + TS_SIL PASS.
+Note: model-level MISRA guideline checks only; generated code not checked with Polyspace.

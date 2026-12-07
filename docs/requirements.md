@@ -1,5 +1,6 @@
 REQ-01  Startup: park_state shall be SAFE.
-        Verified by: TS_ParkController / TC_Debounce_REQ01_04_05
+        SUPERSEDED by REQ-14 on 2026-12-07 (C version starts with all LEDs on).
+        Former verification step changed to REQ-14 in TC_Debounce_REQ01_04_05.
 REQ-02  Zones: dist <10 cm CRITICAL, <20 DANGER, <30 WARNING, else SAFE.
         Verified by: TS_ZoneClassifier / TC_Boundaries_REQ02_03
         On target (HC-SR04): T-HW-01..04, 2026-12-04
@@ -43,12 +44,23 @@ REQ-13  No echo (no object in range, echo pulse > 40 ms) shall be reported as "f
         Added 2026-12-05 after field finding (all-on flashes with no object; bug
         inherited from the hand-written C driver, clone sensor pulse > 40 ms).
         Verified by: On target T-HW-08, T-HW-09, 2026-12-05
-REQ-14: After power-on or reset, the controller shall output SENSOR_ERROR (all LEDs on)
-        until a distance zone has been confirmed for CONFIRM_LIMIT consecutive samples.
+REQ-14  After power-on or reset, park_state shall be SENSOR_ERROR (all 4 LEDs on)
+        until a distance zone has been confirmed for CONFIRM_LIMIT (3) consecutive
+        samples. Added 2026-12-07 to match the C version (leds_safe_state() at init):
+        no valid output is shown before a confirmed measurement.
+        Verified by: TS_ParkController / TC_Debounce_REQ01_04_05, step Init (T-REQ14-01):
+        SENSOR_ERROR until 0.24 s, SAFE after (t=0 default transition + 3 samples
+        + 1-sample harness feedback delay). Back-to-back: TS_SIL PASS 2026-12-07.
+        On target: T-HW-10 (pending)
 
 
 Back-to-back (model vs generated C, SIL): TS_SIL / TC_Equiv_Normal_vs_SIL,
-4 LED outputs identical (tol 0), generated code execution coverage 100% (2026-12-02).
+4 LED outputs identical (tol 0), generated code execution coverage 100% (2026-12-02,
+rerun PASS 2026-12-07).
+Finding 2026-12-07: SmartParking.slx held an unlinked copy of SmartParkingCtrl, so the
+unit and SIL tests ran on the old logic. TS_SIL exposed it after the REQ-14 change
+(LED mismatch 0-0.18 s). Fix: Subsystem Reference in all models, harnesses recreated
+on SmartParkingCtrl.slx, coverage filter repointed (SmartParkingCtrl:9).
 
 On-target check (STM32F407G-DISC1, SmartParking_STM32.slx, constant dist_cm), 2026-12-03:
 dist 50 SAFE green steady; 25 WARNING orange blink; 15 DANGER red blink; 5 CRITICAL blue blink; 
@@ -70,6 +82,7 @@ sensor driver src/hcsr04_sensor.c via C Caller. Manual test with a hand as the o
 | T-HW-07 | refresh disabled in park_wdg.c (fault injection) | reset loop (green blinking, no reaction) | PASS 2026-12-05 |
 | T-HW-08 | nothing in front, 30 s | green steady, no all-on flashes | PASS after fix 2026-12-05 |
 | T-HW-09 | ECHO wire removed after REQ-13 fix | all 4 on (REQ-11 still met) | PASS 2026-12-05 |
+| T-HW-10 | power on / press RESET, nothing in range | all 4 on for ~0.2 s, then green steady | pending |
 
 Finding T-HW-05: first run returned to SAFE after < 1 s (fail-unsafe). Cause: PA2 floating,
 noise accepted as a valid echo. Fix: PA2 pull-down in SmartParking_STM32.ioc. Retest PASS.

@@ -6,7 +6,7 @@
     <P Name="CreatedBy">prana</P>
     <P Name="CreatedOn">Wed Dec 02 14:15:11 2026</P>
     <P Name="ModifiedBy">prana</P>
-    <P Name="LastSaved">Thu Dec 03 12:34:59 2026</P>
+    <P Name="LastSaved">Sun Dec 06 21:58:02 2026</P>
     <P Name="Owner">11</P>
     <P Name="OwnerType">SS_HARNESS</P>
     <P Name="OwnerPath">SmartParkingCtrl</P>
@@ -16,7 +16,7 @@
     <P Name="HarnessUUID">b1e5bba0-b862-4871-8066-3fb43327cae2</P>
     <P Name="HarnessConnectionsMap">0|0,1,2,3|0,0,0,0||</P>
     <P Name="VerificationMode">1</P>
-    <P Name="HarnessOwnerCheckSum">250156788,1494796925,1890683543,3848156979</P>
+    <P Name="HarnessOwnerCheckSum">230886626,3962638218,3875150709,3042820599</P>
     <P Name="RebuildOnOpen">true</P>
     <P Name="RebuildModelData">false</P>
     <P Name="Graphical">false</P>
@@ -34,7 +34,7 @@
     <P Name="CustomSourcePath"/>
     <P Name="CustomSinkPath"/>
     <P Name="BlockSIDs">2|12|0|0|0|0|0</P>
-    <P Name="OpenGraphs"/>
+    <P Name="OpenGraphs">||SmartParkingCtrl_SIL_Harness</P>
     <P Name="ExistingBuildFolder"/>
     <P Name="FunctionInterfaceName"/>
     <P Name="SysArchSUTModel"/>
@@ -112,7 +112,7 @@
     <P Name="CustomSourcePath"/>
     <P Name="CustomSinkPath"/>
     <P Name="BlockSIDs">4|11|0|0|0|0|0</P>
-    <P Name="OpenGraphs"/>
+    <P Name="OpenGraphs">||||ParkController_Harness</P>
     <P Name="ExistingBuildFolder"/>
     <P Name="FunctionInterfaceName"/>
     <P Name="SysArchSUTModel"/>

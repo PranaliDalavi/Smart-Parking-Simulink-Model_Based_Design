@@ -43,6 +43,9 @@ REQ-13  No echo (no object in range, echo pulse > 40 ms) shall be reported as "f
         Added 2026-12-05 after field finding (all-on flashes with no object; bug
         inherited from the hand-written C driver, clone sensor pulse > 40 ms).
         Verified by: On target T-HW-08, T-HW-09, 2026-12-05
+REQ-14: After power-on or reset, the controller shall output SENSOR_ERROR (all LEDs on)
+        until a distance zone has been confirmed for CONFIRM_LIMIT consecutive samples.
+
 
 Back-to-back (model vs generated C, SIL): TS_SIL / TC_Equiv_Normal_vs_SIL,
 4 LED outputs identical (tol 0), generated code execution coverage 100% (2026-12-02).

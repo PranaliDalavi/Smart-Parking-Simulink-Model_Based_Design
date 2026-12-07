@@ -1,0 +1,10 @@
+config load "C:\work\SmartParking\hw\SmartParking_STM32\SmartParking_STM32.ioc"
+project toolchain STM32CubeIDE
+
+SetStructure Advanced
+
+project setCustomFWPath "C:\Users\prana\STM32Cube\Repository\STM32Cube_FW_F4_V1.28.0"
+
+project generate 
+
+exit wait

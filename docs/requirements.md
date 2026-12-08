@@ -51,16 +51,31 @@ REQ-14  After power-on or reset, park_state shall be SENSOR_ERROR (all 4 LEDs on
         Verified by: TS_ParkController / TC_Debounce_REQ01_04_05, step Init (T-REQ14-01):
         SENSOR_ERROR until 0.24 s, SAFE after (t=0 default transition + 3 samples
         + 1-sample harness feedback delay). Back-to-back: TS_SIL PASS 2026-12-07.
-        On target: T-HW-10 (pending)
+        On target: T-HW-10 PASS 2026-12-07
 REQ-15  When park_state is CRITICAL, a SAFE reading ("no echo", e.g. object inside the
-        sensor blind zone < ~2 cm) shall not change park_state. CRITICAL is left only via a
-        confirmed DANGER/WARNING reading. Added 2026-12-07 after on-target finding: object
-        touching the sensor showed green (REQ-13 maps no-echo to 500 cm).
-        Known limitation: if the object is removed faster than one 10-30 cm reading per
-        sample, CRITICAL is held (fails safe).
+        sensor blind zone < ~2 cm) shall be held as CRITICAL for up to BLIND_HOLD_LIMIT
+        (34) consecutive samples (2.04 s). After that, the normal 3-sample confirmation
+        to SAFE applies. Added 2026-12-07 after on-target finding: object touching the
+        sensor showed green (REQ-13 maps no-echo to 500 cm).
+        History: v1 (commit e584c29) held CRITICAL forever; rejected 2026-12-07 because
+        a hand lifted out of the beam kept CRITICAL until reset.
+        Guarantee: CRITICAL held >= 2 s. Touching the sensor held CRITICAL in all
+        on-target tests (likely intermittent near echoes reset hold_cnt; not measured).
+        Residual risk: an object giving continuous no-echo shows SAFE after ~2.2 s.
         Verified by: TS_ParkController / TC_Debounce_REQ01_04_05, steps BlindZone,
-        LeaveViaDanger, LeaveToSafe (T-REQ15-01); ParkController decision/condition/MCDC 100%.
-        Back-to-back: TS_SIL PASS 2026-12-07. On target: T-HW-11 (pending)
+        LeaveViaDanger, LeaveToSafe (T-REQ15-01), ReCritical, BlindRelease (T-REQ15-02);
+        ParkController decision/condition/MCDC 100%. Back-to-back: TS_SIL PASS 2026-12-08.
+        Edge case (new touch right after release, hold_cnt reset in transition 1):
+        design + review; dedicated test TODO.
+        On target: T-HW-11, T-HW-12 PASS 2026-12-08
+       
+ Update 2026-12-07 (REQ-15 v2): hold is released after BLIND_HOLD_LIMIT = 34 samples
+        (2.04 s) of continuous no-echo, then normal 3-sample confirmation to SAFE.
+        Reason: object removed without passing 10-30 cm (hand lifted) kept CRITICAL forever.
+        Residual risk: an object resting on the sensor shows SAFE after ~2.2 s.
+        Verified by: TC_Debounce steps ReCritical, BlindRelease (T-REQ15-02).
+        Edge case (new touch right after release, hold_cnt reset in transition 1):
+        design + review; dedicated test TODO.
 
 
 Back-to-back (model vs generated C, SIL): TS_SIL / TC_Equiv_Normal_vs_SIL,
@@ -92,6 +107,8 @@ sensor driver src/hcsr04_sensor.c via C Caller. Manual test with a hand as the o
 | T-HW-08 | nothing in front, 30 s | green steady, no all-on flashes | PASS after fix 2026-12-05 |
 | T-HW-09 | ECHO wire removed after REQ-13 fix | all 4 on (REQ-11 still met) | PASS 2026-12-05 |
 | T-HW-10 | power on / press RESET, nothing in range | all 4 on for ~0.2 s, then green steady | PASS 2026-12-07 |
+| T-HW-11 | touch sensor after CRITICAL, hold 5 s | blue held | PASS 2026-12-08 |
+| T-HW-12 | hand lifted out of beam after CRITICAL | green after ~2 s | PASS 2026-12-08 |
 
 Finding T-HW-05: first run returned to SAFE after < 1 s (fail-unsafe). Cause: PA2 floating,
 noise accepted as a valid echo. Fix: PA2 pull-down in SmartParking_STM32.ioc. Retest PASS.

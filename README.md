@@ -14,7 +14,8 @@ and the C code running on the board is generated with Embedded Coder.
 - SIL back-to-back: generated C identical to the model (0 mismatches)
 - 6 engineering findings, incl. 2 fail-unsafe cases (blind zone, floating ECHO pin) found and fixed on target
 
-![Board demo](docs/images/board.jpg)
+![CRITICAL – object close](docs\Images\board_critical.jpeg)
+ [SAFE – no obstacle](docs\Images\board_safe.jpeg)
 
 ## 2. What it does
 

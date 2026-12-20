@@ -4,3 +4,8 @@ slprj/
 *.asv
 *.autosave
 *.mexw64
+hw/SmartParking_STM32/Drivers/
+newReport/
+slcov_output/
+*_Backup.slx
+*.asv

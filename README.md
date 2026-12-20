@@ -160,6 +160,21 @@ The lower coverage of the SIL scenario is expected, since it only compares model
 - **Not tested:** loss of sensor power (VCC/GND).
 - **Traceability is manual:** requirement IDs in docs/requirements.md (no Requirements Toolbox).
 - **Blink periods** are rounded up to the 60 ms task rate (e.g. 120 ms instead of 100 ms).
+- ECHO (5 V) connected directly to PA2, relying on the pin's 5 V tolerance; a production design would add a voltage divider or level shifter.
+
+## 9. How to run
+
+**Requirements:** MATLAB R2026a with Simulink, Stateflow, Simulink Test, Simulink Coverage, Embedded Coder and the STM32 Microcontroller Blockset; STM32CubeMX 6.12; STM32F407G-DISC1 board and HC-SR04 sensor.
+
+**Wiring:** HC-SR04 TRIG → PA1, ECHO → PA2 (5 V-tolerant pin, no level shifter), VCC → 5V, GND → GND. LEDs are the on-board PD12–PD15.
+
+**Simulation and tests:**
+1. Open MATLAB in this folder and run `openProject(pwd)`.
+2. Open `tests/ParkController_Tests.mldatx` in Test Manager and click Run.
+
+**Board:**
+1. The `hw/SmartParking_STM32/Drivers/` folder is not included. Open `hw/SmartParking_STM32/SmartParking_STM32.ioc` in STM32CubeMX 6.12 and click Generate Code to recreate it.
+2. Open `models/SmartParking_STM32.slx`, then Hardware tab → Build, Deploy & Start.
 
 ### Next steps
 - Run all unit tests in SIL mode for generated-code coverage.

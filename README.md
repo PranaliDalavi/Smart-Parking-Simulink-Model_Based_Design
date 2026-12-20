@@ -86,6 +86,7 @@ Requirements are listed in [docs/requirements.md](docs/requirements.md); each ha
 
 Coverage shows the tests exercise every decision; the assertions in each test show the outputs are correct.
 The lower coverage of the SIL scenario is expected, since it only compares model and generated code on one scenario.
+Full test report (all suites + coverage): [docs/TestReport.pdf](docs/TestReport.pdf)
 
 ## 6. Engineering findings
 
